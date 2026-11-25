@@ -1,0 +1,97 @@
+{
+  "version": "20261123-231956",
+  "trained_until": "2015-09-18 02:59:48.788000",
+  "windows": {
+    "start": "2015-05-03 03:00:04.384000",
+    "val_start": "2015-08-22 00:00:00",
+    "test_start": "2015-09-05 00:00:00",
+    "end": "2015-09-18 02:59:48.788000"
+  },
+  "n_iterations": 258,
+  "k": 10,
+  "metrics_test": {
+    "popularite": {
+      "hit@10": 0.0061,
+      "mrr@10": 0.0015,
+      "ndcg@10": 0.0026,
+      "hit@10_conv": 0.0085,
+      "hit@10_achat": 0.0128,
+      "n_positions": 44112,
+      "n_conv": 2574
+    },
+    "popularite_categorie": {
+      "hit@10": 0.1356,
+      "mrr@10": 0.0541,
+      "ndcg@10": 0.0731,
+      "hit@10_conv": 0.1208,
+      "hit@10_achat": 0.0864,
+      "n_positions": 44112,
+      "n_conv": 2574
+    },
+    "covisitation": {
+      "hit@10": 0.2626,
+      "mrr@10": 0.1284,
+      "ndcg@10": 0.1601,
+      "hit@10_conv": 0.2207,
+      "hit@10_achat": 0.2208,
+      "n_positions": 44112,
+      "n_conv": 2574
+    },
+    "ranker_lgbm": {
+      "hit@10": 0.3059,
+      "mrr@10": 0.1522,
+      "ndcg@10": 0.1885,
+      "hit@10_conv": 0.256,
+      "hit@10_achat": 0.2496,
+      "n_positions": 44112,
+      "n_conv": 2574
+    }
+  },
+  "ci_ranker_vs_covis_hit10": {
+    "diff": 0.043208197315923104,
+    "ci_low": 0.040319974415477265,
+    "ci_high": 0.046179306756235966
+  },
+  "features": [
+    "covis_score",
+    "covis_rank",
+    "sym_last",
+    "seq_last",
+    "sym_prefix",
+    "seq_prefix",
+    "als_sim_last",
+    "log_pop_7d",
+    "log_pop_30d",
+    "log_carts_30d",
+    "log_tx_30d",
+    "conv_rate",
+    "log_session_pop",
+    "days_since_last_event",
+    "item_age_days",
+    "same_cat_last",
+    "same_root_last",
+    "cat_pop_rank",
+    "available",
+    "prefix_len",
+    "step",
+    "returning"
+  ],
+  "n_candidates": 50,
+  "n_category": 10,
+  "covis": {
+    "alpha": 0.0,
+    "seq_weight": 1.0,
+    "top_n": 50
+  },
+  "stats_columns": [
+    "log_pop_7d",
+    "log_pop_30d",
+    "log_carts_30d",
+    "log_tx_30d",
+    "conv_rate",
+    "days_since_last_event",
+    "item_age_days"
+  ],
+  "n_items": 466554,
+  "n_visitors": 298443
+}

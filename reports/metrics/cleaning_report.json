@@ -1,0 +1,13 @@
+{
+  "raw_rows": 2756101,
+  "duplicates_removed": 460,
+  "heavy_days_rows_removed": 56972,
+  "heavy_days_visitors": 129,
+  "heavy_days_transaction_share": 0.14280625194816762,
+  "clean_rows": 2698669,
+  "visitors": 1407571,
+  "items": 233861,
+  "sessions": 1760466,
+  "start": "2015-05-03 03:00:04.384000",
+  "end": "2015-09-18 02:59:47.788000"
+}

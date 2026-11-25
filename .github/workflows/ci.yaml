@@ -1,0 +1,42 @@
+name: Recommendation CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Lint, tests et pipeline synthétique
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Ruff
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Tests (données synthétiques)
+        run: python -m pytest tests -v
+
+      - name: Pipeline d'entraînement de bout en bout (synthétique)
+        run: >
+          python -m recommendationsystem.modeling.train --synthetic
+          --artifact-dir /tmp/artifact --metrics-dir /tmp/metrics

@@ -1,0 +1,129 @@
+{
+  "perimetre": {
+    "jours de test": 13.12487023148148,
+    "sessions": 153746.0,
+    "achats (lignes de transaction)": 1565.0,
+    "sessions avec achat": 1114.0,
+    "taux de session avec achat": 0.007245716961742094,
+    "positions \u00e9valu\u00e9es": 44112.0,
+    "\u2026dont achats de produits d\u00e9couverts en session": 625.0,
+    "part des achats atteignables par le bloc": 0.3993610223642173
+  },
+  "captes": {
+    "popularite_categorie": {
+      "K=4": 30,
+      "K=10": 54,
+      "K=10 / achats atteignables": 0.0864,
+      "K=10 / tous les achats": 0.03450479233226837
+    },
+    "covisitation": {
+      "K=4": 93,
+      "K=10": 138,
+      "K=10 / achats atteignables": 0.2208,
+      "K=10 / tous les achats": 0.08817891373801917
+    },
+    "ranker_lgbm": {
+      "K=4": 106,
+      "K=10": 156,
+      "K=10 / achats atteignables": 0.2496,
+      "K=10 / tous les achats": 0.09968051118210862
+    }
+  },
+  "monte_carlo": {
+    "vs r\u00e8gle cat\u00e9gorie": {
+      "achats_en_plus_mois": {
+        "P10": 13.221246978712813,
+        "m\u00e9diane": 30.128545798792352,
+        "P90": 50.92012277230176
+      },
+      "uplift_achats": {
+        "P10": 0.0036959989540782164,
+        "m\u00e9diane": 0.008422433522308759,
+        "P90": 0.014234717860651025
+      }
+    },
+    "vs aucun bloc": {
+      "achats_en_plus_mois": {
+        "P10": 20.35722784620799,
+        "m\u00e9diane": 46.38947036437129,
+        "P90": 77.58746071849843
+      },
+      "uplift_achats": {
+        "P10": 0.005690862060791929,
+        "m\u00e9diane": 0.012968174198925007,
+        "P90": 0.021689570895004447
+      }
+    }
+  },
+  "sensibilite_uplift": {
+    "incr\u00e9mentalit\u00e9 5%": {
+      "visibilit\u00e9 50%": 0.0016293929712460065,
+      "visibilit\u00e9 80%": 0.002607028753993611,
+      "visibilit\u00e9 100%": 0.003258785942492013
+    },
+    "incr\u00e9mentalit\u00e9 10%": {
+      "visibilit\u00e9 50%": 0.003258785942492013,
+      "visibilit\u00e9 80%": 0.005214057507987222,
+      "visibilit\u00e9 100%": 0.006517571884984026
+    },
+    "incr\u00e9mentalit\u00e9 20%": {
+      "visibilit\u00e9 50%": 0.006517571884984026,
+      "visibilit\u00e9 80%": 0.010428115015974444,
+      "visibilit\u00e9 100%": 0.013035143769968052
+    },
+    "incr\u00e9mentalit\u00e9 30%": {
+      "visibilit\u00e9 50%": 0.009776357827476038,
+      "visibilit\u00e9 80%": 0.01564217252396166,
+      "visibilit\u00e9 100%": 0.019552715654952077
+    }
+  },
+  "valeur": {
+    "part_volume": 0.06517571884984026,
+    "part_valeur": 0.05696502842913858
+  },
+  "ab_test": [
+    {
+      "uplift relatif \u00e0 d\u00e9tecter": 0.008422433522308759,
+      "sessions par bras": 30446305,
+      "jours (50/50, tout le trafic)": 5198.233477984543
+    },
+    {
+      "uplift relatif \u00e0 d\u00e9tecter": 0.01,
+      "sessions par bras": 21614653,
+      "jours (50/50, tout le trafic)": 3690.3661327579503
+    },
+    {
+      "uplift relatif \u00e0 d\u00e9tecter": 0.02,
+      "sessions par bras": 5430349,
+      "jours (50/50, tout le trafic)": 927.1477103359467
+    },
+    {
+      "uplift relatif \u00e0 d\u00e9tecter": 0.05,
+      "sessions par bras": 881662,
+      "jours (50/50, tout le trafic)": 150.53008648066844
+    }
+  ],
+  "ab_test_bloc": [
+    {
+      "hypoth\u00e8se": "\u00e9cart complet mesur\u00e9 hors ligne",
+      "p r\u00e8gle": 0.007050235763511062,
+      "uplift relatif": 1.118971061093248,
+      "affichages par bras": 2742,
+      "jours (50/50)": 1.6316827246428283
+    },
+    {
+      "hypoth\u00e8se": "\u00e9cart divis\u00e9 par 4 (prudence)",
+      "p r\u00e8gle": 0.007050235763511062,
+      "uplift relatif": 0.279742765273312,
+      "affichages par bras": 32171,
+      "jours (50/50)": 19.14400617596077
+    }
+  ],
+  "hypotheses": {
+    "incrementality_low": 0.05,
+    "incrementality_high": 0.3,
+    "visibility_low": 0.5,
+    "visibility_mode": 0.8,
+    "visibility_high": 1.0
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "features": [
+    "covis_score",
+    "covis_rank",
+    "sym_last",
+    "seq_last",
+    "sym_prefix",
+    "seq_prefix",
+    "log_pop_7d",
+    "log_pop_30d",
+    "log_carts_30d",
+    "log_tx_30d",
+    "conv_rate",
+    "log_session_pop",
+    "days_since_last_event",
+    "item_age_days",
+    "same_cat_last",
+    "same_root_last",
+    "cat_pop_rank",
+    "available",
+    "prefix_len",
+    "step",
+    "returning"
+  ],
+  "n_estimators": 258,
+  "use_als": false,
+  "candidate_recall_val": 0.41192094021823333,
+  "candidate_recall_conv_val": 0.3505338078291815
+}

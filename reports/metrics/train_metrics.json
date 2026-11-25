@@ -1,0 +1,86 @@
+{
+  "windows": {
+    "start": "2015-05-03 03:00:04.384000",
+    "val_start": "2015-08-22 00:00:00",
+    "test_start": "2015-09-05 00:00:00",
+    "end": "2015-09-18 02:59:48.788000"
+  },
+  "n_positions": {
+    "validation": 45181,
+    "test": 44112
+  },
+  "n_iterations": 258,
+  "validation_B": {
+    "popularite_categorie": {
+      "hit@10": 0.1377,
+      "mrr@10": 0.0516,
+      "ndcg@10": 0.0716,
+      "hit@10_conv": 0.115,
+      "hit@10_achat": 0.0766,
+      "n_positions": 13776,
+      "n_conv": 939
+    },
+    "covisitation": {
+      "hit@10": 0.2594,
+      "mrr@10": 0.131,
+      "ndcg@10": 0.1613,
+      "hit@10_conv": 0.2194,
+      "hit@10_achat": 0.1648,
+      "n_positions": 13776,
+      "n_conv": 939
+    },
+    "ranker_lgbm": {
+      "hit@10": 0.3145,
+      "mrr@10": 0.1576,
+      "ndcg@10": 0.1947,
+      "hit@10_conv": 0.2556,
+      "hit@10_achat": 0.1648,
+      "n_positions": 13776,
+      "n_conv": 939
+    }
+  },
+  "test": {
+    "popularite": {
+      "hit@10": 0.0061,
+      "mrr@10": 0.0015,
+      "ndcg@10": 0.0026,
+      "hit@10_conv": 0.0085,
+      "hit@10_achat": 0.0128,
+      "n_positions": 44112,
+      "n_conv": 2574
+    },
+    "popularite_categorie": {
+      "hit@10": 0.1356,
+      "mrr@10": 0.0541,
+      "ndcg@10": 0.0731,
+      "hit@10_conv": 0.1208,
+      "hit@10_achat": 0.0864,
+      "n_positions": 44112,
+      "n_conv": 2574
+    },
+    "covisitation": {
+      "hit@10": 0.2626,
+      "mrr@10": 0.1284,
+      "ndcg@10": 0.1601,
+      "hit@10_conv": 0.2207,
+      "hit@10_achat": 0.2208,
+      "n_positions": 44112,
+      "n_conv": 2574
+    },
+    "ranker_lgbm": {
+      "hit@10": 0.3059,
+      "mrr@10": 0.1522,
+      "ndcg@10": 0.1885,
+      "hit@10_conv": 0.256,
+      "hit@10_achat": 0.2496,
+      "n_positions": 44112,
+      "n_conv": 2574
+    }
+  },
+  "ci_ranker_vs_covis_hit10": {
+    "diff": 0.043208197315923104,
+    "ci_low": 0.040319974415477265,
+    "ci_high": 0.046179306756235966
+  },
+  "duration_s": 336.6
+}

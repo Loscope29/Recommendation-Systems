@@ -1,0 +1,14 @@
+.git
+.github
+.env
+data/
+notebooks/
+docs/
+mlflow.db
+mlruns/
+mlartifacts/
+**/__pycache__
+**/.pytest_cache
+**/.ipynb_checkpoints
+reports/figures/
+tests/

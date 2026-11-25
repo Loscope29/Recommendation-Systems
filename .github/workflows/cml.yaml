@@ -1,0 +1,68 @@
+name: Recommendation CML
+
+# Réentraîne le modèle sur chaque pull request et publie les métriques de test en commentaire.
+# Données réelles si les secrets KAGGLE_USERNAME / KAGGLE_KEY sont définis, sinon jeu synthétique
+# (le commentaire l'indique alors explicitement).
+
+on:
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  train:
+    name: Entraîner et publier le rapport CML
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Set up CML
+        uses: iterative/setup-cml@v2
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt kaggle
+
+      - name: Télécharger RetailRocket (Kaggle)
+        id: data
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          if [ -n "$KAGGLE_USERNAME" ] && [ -n "$KAGGLE_KEY" ]; then
+            kaggle datasets download -d retailrocket/ecommerce-dataset -p data/raw --unzip
+            echo "source=reelles" >> "$GITHUB_OUTPUT"
+          else
+            echo "source=synthetiques" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Entraîner
+        shell: bash
+        run: |
+          set -o pipefail
+          if [ "${{ steps.data.outputs.source }}" = "reelles" ]; then
+            python -m recommendationsystem.dataset
+            python -m recommendationsystem.modeling.train --artifact-dir /tmp/artifact 2>&1 | tee train.log
+          else
+            python -m recommendationsystem.modeling.train --synthetic --artifact-dir /tmp/artifact 2>&1 | tee train.log
+          fi
+
+      - name: Publier le rapport CML
+        if: always() && github.event_name == 'pull_request'
+        env:
+          REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DATA_SOURCE: ${{ steps.data.outputs.source }}
+        run: bash .github/scripts/cml_report.sh

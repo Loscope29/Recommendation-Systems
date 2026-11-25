@@ -1,0 +1,17 @@
+# Dépendances minimales pour servir le modèle (API + Streamlit) — utilisées par les images Docker.
+numpy==2.4.6
+pandas==2.3.3
+scipy==1.17.1
+pyarrow==24.0.0
+lightgbm==4.7.0
+fastapi==0.140.0
+uvicorn==0.51.0
+pydantic==2.13.4
+loguru==0.7.3
+python-dotenv==1.2.2
+typer==0.29.2
+tqdm==4.70.0
+requests==2.34.2
+streamlit==1.62.0
+plotly==6.9.0
+matplotlib==3.11.1

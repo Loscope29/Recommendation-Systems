@@ -1,0 +1,230 @@
+{
+  "test": {
+    "popularite": {
+      "hit@10": 0.006120783460282916,
+      "mrr@10": 0.0015334343748380744,
+      "ndcg@10": 0.0026009612305961985,
+      "hit@10_conv": 0.008547008547008548,
+      "hit@10_achat": 0.0128,
+      "n_positions": 44112.0,
+      "n_conv": 2574.0,
+      "couverture": 5.7757241869557493e-05,
+      "part_top1pct": 0.8985196771853464
+    },
+    "popularite_categorie": {
+      "hit@10": 0.1357000362713094,
+      "mrr@10": 0.05409390814722697,
+      "ndcg@10": 0.07315494322434328,
+      "hit@10_conv": 0.12082362082362082,
+      "hit@10_achat": 0.0864,
+      "n_positions": 44112.0,
+      "n_conv": 2574.0,
+      "couverture": 0.03316598542740359,
+      "part_top1pct": 0.4348680631120784
+    },
+    "als": {
+      "hit@10": 0.03670203119332608,
+      "mrr@10": 0.015966869685245636,
+      "ndcg@10": 0.020813329895464947,
+      "hit@10_conv": 0.024864024864024864,
+      "hit@10_achat": 0.024,
+      "n_positions": 44112.0,
+      "n_conv": 2574.0,
+      "couverture": 0.310907232983828,
+      "part_top1pct": 0.07230912223431266
+    },
+    "covisitation": {
+      "hit@10": 0.26264961915125135,
+      "mrr@10": 0.12840720913864276,
+      "ndcg@10": 0.16011511686837163,
+      "hit@10_conv": 0.22066822066822067,
+      "hit@10_achat": 0.2208,
+      "n_positions": 44112.0,
+      "n_conv": 2574.0,
+      "couverture": 0.19222498667140572,
+      "part_top1pct": 0.3706429089590134
+    },
+    "ranker_lgbm": {
+      "hit@10": 0.30585781646717447,
+      "mrr@10": 0.15217296808700506,
+      "ndcg@10": 0.18854006901679593,
+      "hit@10_conv": 0.25602175602175603,
+      "hit@10_achat": 0.2496,
+      "n_positions": 44112.0,
+      "n_conv": 2574.0,
+      "couverture": 0.16539896925537587,
+      "part_top1pct": 0.2936910591222343
+    }
+  },
+  "ci": [
+    {
+      "comparaison": "ranker_lgbm \u2212 covisitation",
+      "positions": "toutes positions",
+      "\u00e9cart (pts)": 4.3208197315923105,
+      "IC95 bas": 4.034279558605249,
+      "IC95 haut": 4.614768386810731,
+      "significatif": true
+    },
+    {
+      "comparaison": "ranker_lgbm \u2212 covisitation",
+      "positions": "mis au panier",
+      "\u00e9cart (pts)": 3.535353535353535,
+      "IC95 bas": 2.488132088052562,
+      "IC95 haut": 4.633805248010596,
+      "significatif": true
+    },
+    {
+      "comparaison": "ranker_lgbm \u2212 covisitation",
+      "positions": "achet\u00e9s",
+      "\u00e9cart (pts)": 2.88,
+      "IC95 bas": 1.1493781797625777,
+      "IC95 haut": 4.746707193515705,
+      "significatif": true
+    },
+    {
+      "comparaison": "ranker_lgbm \u2212 popularite_categorie",
+      "positions": "toutes positions",
+      "\u00e9cart (pts)": 17.01577801958651,
+      "IC95 bas": 16.50847189144136,
+      "IC95 haut": 17.52504057104538,
+      "significatif": true
+    },
+    {
+      "comparaison": "ranker_lgbm \u2212 popularite_categorie",
+      "positions": "mis au panier",
+      "\u00e9cart (pts)": 13.51981351981352,
+      "IC95 bas": 11.724664824537605,
+      "IC95 haut": 15.273246116436567,
+      "significatif": true
+    },
+    {
+      "comparaison": "ranker_lgbm \u2212 popularite_categorie",
+      "positions": "achet\u00e9s",
+      "\u00e9cart (pts)": 16.32,
+      "IC95 bas": 12.921281113918607,
+      "IC95 haut": 20.06712759730758,
+      "significatif": true
+    },
+    {
+      "comparaison": "covisitation \u2212 popularite_categorie",
+      "positions": "toutes positions",
+      "\u00e9cart (pts)": 12.694958287994195,
+      "IC95 bas": 12.196245930093633,
+      "IC95 haut": 13.203528748993563,
+      "significatif": true
+    },
+    {
+      "comparaison": "covisitation \u2212 popularite_categorie",
+      "positions": "mis au panier",
+      "\u00e9cart (pts)": 9.984459984459985,
+      "IC95 bas": 8.220069797602033,
+      "IC95 haut": 11.735997941783744,
+      "significatif": true
+    },
+    {
+      "comparaison": "covisitation \u2212 popularite_categorie",
+      "positions": "achet\u00e9s",
+      "\u00e9cart (pts)": 13.44,
+      "IC95 bas": 10.25964243740874,
+      "IC95 haut": 16.971869182375723,
+      "significatif": true
+    }
+  ],
+  "val_vs_test": {
+    "popularite_categorie": {
+      "validation B": 0.13770325203252032,
+      "test": 0.1357000362713094,
+      "\u00e9cart (pts)": -0.20032157612109303
+    },
+    "covisitation": {
+      "validation B": 0.25943670150987225,
+      "test": 0.26264961915125135,
+      "\u00e9cart (pts)": 0.32129176413790983
+    },
+    "ranker_lgbm": {
+      "validation B": 0.31453252032520324,
+      "test": 0.30585781646717447,
+      "\u00e9cart (pts)": -0.8674703858028765
+    }
+  },
+  "k_curve_conv": {
+    "popularite_categorie": [
+      0.019813519813519812,
+      0.040015540015540016,
+      0.06837606837606838,
+      0.09052059052059053,
+      0.10606060606060606,
+      0.12082362082362082,
+      0.15151515151515152,
+      0.16783216783216784
+    ],
+    "als": [
+      0.004662004662004662,
+      0.009712509712509712,
+      0.014374514374514374,
+      0.01825951825951826,
+      0.022533022533022532,
+      0.024864024864024864,
+      0.03341103341103341,
+      0.04040404040404041
+    ],
+    "covisitation": [
+      0.06177156177156177,
+      0.0944055944055944,
+      0.1452991452991453,
+      0.18026418026418026,
+      0.2055167055167055,
+      0.22066822066822067,
+      0.2533022533022533,
+      0.27117327117327117
+    ],
+    "ranker_lgbm": [
+      0.07303807303807304,
+      0.11732711732711733,
+      0.17482517482517482,
+      0.21173271173271174,
+      0.23776223776223776,
+      0.25602175602175603,
+      0.2898212898212898,
+      0.31157731157731156
+    ]
+  },
+  "segments": {
+    "1er produit (pr\u00e9fixe = 1)": {
+      "part": 0.4966222343126587,
+      "popularite_categorie": 0.16948920436390194,
+      "covisitation": 0.30743597936732553,
+      "ranker_lgbm": 0.35696352763956724
+    },
+    "pr\u00e9fixe \u2265 2": {
+      "part": 0.5033777656873413,
+      "popularite_categorie": 0.10236433235757712,
+      "covisitation": 0.2184643098401261,
+      "ranker_lgbm": 0.2554379644224274
+    },
+    "visiteur inconnu": {
+      "part": 0.7603599927457381,
+      "popularite_categorie": 0.14662651680033392,
+      "covisitation": 0.2806117885572881,
+      "ranker_lgbm": 0.3263468590680063
+    },
+    "visiteur d\u00e9j\u00e0 vu": {
+      "part": 0.23964000725426188,
+      "popularite_categorie": 0.10103112288336014,
+      "covisitation": 0.20565698609403085,
+      "ranker_lgbm": 0.24084760192980798
+    },
+    "dernier produit sans voisin": {
+      "part": 0.11137558940877766,
+      "popularite_categorie": 0.05638102992061877,
+      "covisitation": 0.026663952778343172,
+      "ranker_lgbm": 0.07592102584978629
+    },
+    "cible jamais vue avant le test": {
+      "part": 0.055200398984403334,
+      "popularite_categorie": 0.0,
+      "covisitation": 0.0,
+      "ranker_lgbm": 0.0
+    }
+  }
+}
